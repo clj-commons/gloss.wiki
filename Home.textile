@@ -7,11 +7,11 @@ Java's [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteB
   (map #(.getFloat ^ByteBuffer %) (range (.getShort ^ByteBuffer byte-buffer)))))
 ```
 
-This is a bit ugly, but not too painful.  But what if we're reading these buffers from another computer?  TCP is a streaming protocol, which means that this sequence could be split anywhere.  So as we're reading in the numbers, we need to first make sure that we have enough bytes, or else store our partial results somewhere in anticipation of the next packet of bytes.  This can make dealing with byte formats extremely painful, especially if we don't want to dedicate a thread to reading from an [[InputStream|http://download.oracle.com/javase/6/docs/api/java/io/InputStream.html]].
+This is a bit ugly, but not too painful.  But what if we're reading these buffers from a network socket?  TCP is a streaming protocol, which means that this sequence could be split anywhere.  So as we're reading in the numbers, we need to first make sure that we have enough bytes, or else store our partial results somewhere in anticipation of the next packet.  This can make dealing with byte formats extremely painful, especially if we don't want to dedicate a thread to reading from an [[InputStream|http://download.oracle.com/javase/6/docs/api/java/io/InputStream.html]].
 
 Furthermore, the above code only reads bytes.  The inverse code - turning a sequence of floats into a byte stream with the count prepended - will also need to be written, doubling the potential for mistakes.  
 
-Gloss attempts to make all this less painful, by providing a DSL that can specify a wide variety of byte formats, and from those formats automatically generate streaming-tolerant encoders and decoders.
+Gloss makes things less painful, by automatically generating streaming encoders and decoders using a flexible byte-format DSL.
 
 h2. the basics
 

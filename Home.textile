@@ -6,7 +6,7 @@ Gloss tries to make things easier.  It provides a DSL for specifying a wide vari
 
 h2. the basics
 
-In Gloss, byte formats are called _frames_.  A frame is a standard Clojure data structure, with types substituted for actual values.  For instance, this is a valid frame:
+In Gloss, byte formats are called *frames*.  A frame is a standard Clojure data structure, with types substituted for actual values.  For instance, this is a valid frame:
 
 ```clj
 {:a :int16, :b :float32}
@@ -23,7 +23,7 @@ To transform a frame to a byte representation and back again, we use @encode@ an
 {:a 1, :b 2.0}
 ```
 
-Notice that @encode@ returns a *sequence* of ByteBuffers.  Gloss consumes and emits sequences of ByteBuffers, because it's designed to deal with streaming data.  Turning these sequences into a contiguous ByteBuffer can be accomplished by calling @(contiguous buffer-sequence)@, but this is only necessary when interfacing with external libraries.
+Notice that @encode@ returns a _sequence_ of ByteBuffers.  Gloss consumes and emits sequences of ByteBuffers, because it's designed to deal with streaming data.  Turning these sequences into a contiguous ByteBuffer can be accomplished by calling @(contiguous buffer-sequence)@, but this is only necessary when interfacing with external libraries.
 
 To encode and decode sequences of frames, use @encode-all@ and @decode-all@.
 

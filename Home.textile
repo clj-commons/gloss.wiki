@@ -1,1 +1,47 @@
-Welcome to the idio wiki!
+Serializing Clojure sequences is a breeze - @(prn x)@ and you're done.  Unfortunately, most of the world doesn't speak s-expressions; the lowest common denominator for communication between software is bytes, and will probably remain so for a while.
+
+Java's [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteBuffer.html]] aren't too bad.  Consider the case where we have a 16-bit integer describing the number of 32-bit floating point values that will follow:
+
+```clj
+(defn read-floats [byte-buffer]
+  (map #(.getFloat ^ByteBuffer %) (range (.getShort ^ByteBuffer byte-buffer)))))
+```
+
+This is a bit ugly, but not too painful.  But what if we're reading these buffers from another computer?  TCP is a streaming protocol, which means that this sequence could be split anywhere.  So as we're reading in the numbers, we need to first make sure that we have enough bytes, or else store our partial results somewhere in anticipation of the next packet of bytes.  This can make dealing with byte formats extremely painful, especially if we don't want to dedicate a thread to reading from an [[InputStream|http://download.oracle.com/javase/6/docs/api/java/io/InputStream.html]].
+
+Furthermore, the above code only reads bytes.  The inverse code - turning a sequence of floats into a byte stream with the count prepended - will also need to be written, doubling the potential for mistakes.  
+
+Gloss attempts to make all this less painful, by providing a DSL that can specify a wide variety of byte formats, and from those formats automatically generate streaming-tolerant encoders and decoders.
+
+h2. the basics
+
+In Gloss, byte formats are called _frames_.  A frame is a standard Clojure data structure, with types substituted for actual values.  For instance, this is a valid frame:
+
+```clj
+{:a :int32, :b :float32}
+```
+
+To transform a frame to a byte representation and back again, we use @encode@ and @decode@:
+
+```clj
+> (def-frame fr {:a :int16, :b :float32})
+#'fr
+> (encode fr {:a 1, :b 2})
+[ #<HeapByteBuffer java.nio.HeapByteBuffer[pos=0 lim=6 cap=6]> ]
+> (decode fr *1)
+{:a 1, :b 2.0}
+```
+
+Notice that @encode@ returns a *sequence* of ByteBuffers.  Gloss consumes and emits sequences of ByteBuffers, because it's designed to deal with streaming data.  Turning these sequences into a contiguous ByteBuffer can be accomplished by calling @(contiguous buffer-sequence)@, but this is only necessary when interfacing with external libraries.
+
+To encode and decode sequences of frames, use @encode-all@ and @decode-all@.
+
+```clj
+> (def-frame fr :float32)
+#'fr
+> (encode-all fr [1 2])
+( #<HeapByteBuffer java.nio.HeapByteBuffer[pos=0 lim=4 cap=4]> #<HeapByteBuffer java.nio.HeapByteBuffer[pos=0 lim=4 cap=4]> )
+> (decode-all fr *1)
+[1.0 2.0]
+user>
+```

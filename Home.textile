@@ -1,24 +1,15 @@
 Serializing Clojure sequences is a breeze - @(prn x)@ and you're done.  Unfortunately, most of the world doesn't speak s-expressions; the lowest common denominator for communication between software is bytes, and will probably remain so for a while.
 
-Java's [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteBuffer.html]] aren't too bad.  Consider the case where we have a 16-bit integer describing the number of 32-bit floating point values that will follow:
+Java's [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteBuffer.html]] aren't too bad, but aren't particularly idiomatic either.  Unfortunately, TCP is a streaming protocol, which means that we have to handle reading halfway through a sequence and then waiting for the rest.  This is made even more complex if we're not willing to dedicate a thread to waiting for the next packet.
 
-```clj
-(defn read-floats [byte-buffer]
-  (map #(.getFloat ^ByteBuffer %) (range (.getShort ^ByteBuffer byte-buffer)))))
-```
-
-This is a bit ugly, but not too painful.  But what if we're reading these buffers from a network socket?  TCP is a streaming protocol, which means that this sequence could be split anywhere.  So as we're reading in the numbers, we need to first make sure that we have enough bytes, or else store our partial results somewhere in anticipation of the next packet.  This can make dealing with byte formats extremely painful, especially if we don't want to dedicate a thread to reading from an [[InputStream|http://download.oracle.com/javase/6/docs/api/java/io/InputStream.html]].
-
-Furthermore, the above code only reads bytes.  The inverse code - turning a sequence of floats into a byte stream with the count prepended - will also need to be written, doubling the potential for mistakes.  
-
-Gloss makes things less painful, by automatically generating streaming encoders and decoders using a flexible byte-format DSL.
+Gloss tries to make things easier.  It provides a DSL for specifying a wide variety of byte formats, making it easy to both create compact representations of Clojure data structures and to talk to external systems via complex protocols.
 
 h2. the basics
 
 In Gloss, byte formats are called _frames_.  A frame is a standard Clojure data structure, with types substituted for actual values.  For instance, this is a valid frame:
 
 ```clj
-{:a :int32, :b :float32}
+{:a :int16, :b :float32}
 ```
 
 To transform a frame to a byte representation and back again, we use @encode@ and @decode@:

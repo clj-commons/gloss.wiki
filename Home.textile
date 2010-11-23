@@ -4,7 +4,7 @@ Dealing with raw bytes is a pain, but there are a number of situations where it 
 * Communicating via custom network protocols
 * Compressing data structures to their most compact representation
 
-Gloss tries to make things simpler, by automatically transforming a simple specification of a byte format into both an encoder and a streaming decoder.  It is built into [[Aleph|https://github.com/ztellman/aleph/wiki/TCP]], where it can greatly simplify communicating via complex protocols.
+Gloss tries to make things simple, by automatically transforming a simple specification of a byte format into both an encoder and a streaming decoder.  It is built into [[Aleph|https://github.com/ztellman/aleph/wiki/TCP]], where it can greatly simplify communicating via complex protocols.
 
 h2. the basics
 

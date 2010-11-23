@@ -1,8 +1,10 @@
-Serializing Clojure sequences is a breeze - @(prn x)@ and you're done.  Unfortunately, most of the world doesn't speak s-expressions; the lowest common denominator for communication between software is bytes, and will probably remain so for a while.
+Dealing with raw bytes is a pain, but there are a number of situations where it can be necessary:
 
-Java's [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteBuffer.html]] aren't too bad, but they don't play nicely with TCP, which doesn't guarantee that a packet will contain a full message.  Anything reading from a network socket has to be robust to getting halfway through a message and finding there's nothing left.  This is made even more complex if we're not willing to dedicate a thread to each reader.
+* Interfacing with C libraries
+* Communicating via custom network protocols
+* Compressing data structures to their most compact representation
 
-Gloss tries to make things simpler.  It provides a DSL for specifying a wide variety of byte formats, making it easy to interface with external systems and create compact representations of Clojure data structures.
+Gloss tries to make things simpler, by automatically transforming a simple specification of a byte format into both an encoder and a streaming decoder.  It is built into [[Aleph|https://github.com/ztellman/aleph/wiki/TCP]], where it can greatly simplify communicating via complex protocols.
 
 h2. the basics
 
@@ -25,7 +27,7 @@ To turn a frame into something that can handle bytes, we call @compile-frame@.  
 
 @(defcodec name frame)@ can also be used to create a new codec.
 
-Notice that @encode@ returns a _sequence_ of ByteBuffers.  Gloss consumes and emits sequences of ByteBuffers, because it's designed to deal with streaming data.  Turning these sequences into a contiguous ByteBuffer can be accomplished by calling @(contiguous buffer-sequence)@, but this is only necessary when interfacing with external libraries.
+Notice that @encode@ returns a _sequence_ of [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteBuffer.html]].  Gloss consumes and emits sequences of ByteBuffers, because it's designed to deal with streaming data.  Turning these sequences into a contiguous ByteBuffer can be accomplished by calling @(contiguous buffer-sequence)@, but this is only necessary when interfacing with external libraries.
 
 To encode and decode sequences of frames, use @encode-all@ and @decode-all@.
 

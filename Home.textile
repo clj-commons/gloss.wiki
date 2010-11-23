@@ -132,7 +132,7 @@ but this only works for sequences of fixed length.  To support dynamically sized
 (repeated :int32)
 ```
 
-This will encode to a sequence of 32-bit integers, with an integer prepended that describes the length.  By default, this will be a 32-bit integer, but using @prefix@ this can be customized:
+This will encode to a sequence of 32-bit integers, with an integer prepended that describes the length.  By default it will be a 32-bit integer, but this can customized using @prefix@:
 
 ```clj
 (repeated [:int16 :int16] :prefix (prefix :byte))
@@ -141,7 +141,10 @@ This will encode to a sequence of 32-bit integers, with an integer prepended tha
 Any primitive type can be used as a prefix.  More complex prefixes can also be created, in a similar manner to @header@.  @(prefix frame to-integer from-integer)@ requires a frame, a function which returns the length of the sequence given the prefix, and a function which returns the prefix given the sequence length.  For instance, consider a prefix which contains the length printed as a string:
 
 ```clj
-(prefix (string :ascii :delimiters ["x"]) #(Integer/parseInt %) str))
+(prefix 
+  (string :ascii :delimiters ["x"]) 
+  #(Integer/parseInt %) 
+  str))
 ```
 
 We can also create a sequence terminated by a delimiter:

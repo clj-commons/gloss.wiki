@@ -85,13 +85,13 @@ h3. enum
 It can be useful to have a simple mapping between values and a unique numerical identifier.
 
 ```clj
-(enum :a :b :c)
+(enum :byte :a :b :c)
 ```
 
 This assigns unique numbers to each value, and allows the enumeration to be used as a data-type in other frames.
 
 ```clj
-> (defcodec animal (enum :dog :cat :horse))
+> (defcodec animal (enum :int16 :dog :cat :horse))
 #'animal
 > (defcodec pet
     {:name (string :utf-8 :delimiter "\n") 

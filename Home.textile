@@ -105,7 +105,7 @@ A header is a frame which specifies the following frame.  A header is created us
 Let's look at a frame that can describe a rectangle, a triangle, or a circle:
 
 ```clj
-(defcodec type (enum :rectangle :triangle :circle))
+(defcodec type (enum :byte :rectangle :triangle :circle))
 
 (defcodec triangle {:type :triangle, :width :int32, :height :int32})
 (defcodec rectangle {:type :rectangle, :width :int32, :height :int32})

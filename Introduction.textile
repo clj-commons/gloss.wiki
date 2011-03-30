@@ -122,7 +122,7 @@ h3. prefix
 Some prefixes are simple numbers describing the number of elements that follow, but others can be more complicated.  Consider the case where a 16-bit prefix describes the byte-length of the sequence of 32-bit integers that follows, rather than just the number of integers.  To support this, we need @(prefix frame to-count from-count)@:
 
 ```clj
-(reepated :int32 
+(repeated :int32 
   :prefix (prefix :int16 #(/ % 4) #(* % 4))))
 ```
 

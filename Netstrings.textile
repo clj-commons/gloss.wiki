@@ -16,4 +16,4 @@ Note that the length specified does *not* include the comma.  This somewhat comp
   (string :utf-8 :suffix ",")
 ```
 
-The prefix describes the byte-length, so we use @(finite-frame ...)@ to describe the entire frame.  The prefix is a @string-integer@, with the slight twist that the number is off-by-one from the actual byte-length that follows.  To decode the length we must increment the value, and to get the value to encode we must decrement the length.  The inner frame is just a string, delimited by a comma.
+The prefix describes the byte-length, so we use @(finite-frame ...)@ to describe the entire frame.  The prefix is a @string-integer@, with the slight twist that the number is off-by-one from the actual byte-length that follows.  To decode the length we must increment the value, and to get the value to encode we must decrement the length.  The inner frame is just a string, terminated by a comma.

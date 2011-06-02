@@ -86,6 +86,14 @@ This specifies a string which terminated by one of the available terminators: th
 (string :utf-8 :delimiters ["\r" "\r\n"])
 ```
 
+Sometimes strings are both prepended with a description of their length, and terminated with a marker simply for human readability.  We can specify this using a delimiter, but that means the string can't contain that terminating marker, and adds the overhead of actually scanning the string for the delimiter.  Instead, we can simply specify a @:suffix@:
+
+```clj
+(string :utf-8 :length 10 :suffix ",")
+```
+
+Unlike delimiters, there can only be a single possible suffix, but it can be specified using any of the types that can be used for delimiters.  It can be used in conjunction with either @:length@ and @:delimiters@ (the suffix is assumed to appear after the delimiters), or by itself.
+
 h3. repeated
 
 We can have sequences of the same data-type:

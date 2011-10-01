@@ -50,7 +50,7 @@ h2. frame building blocks
 
 h3. numbers
 
-Gloss supports the following primitive types: @:byte@, @:int16@, @:int32@, @:int64@, @:float32@, and @:float64@.  Unsigned integer types are not currently supported.
+Gloss supports the following primitive types: @:byte@, @:int16@, @:int32@, @:int64@, @:float32@, @:float64@, @:ubyte@, @:uint16@, @:uint32@, and @:uint64@,.
 
 h3. strings
 

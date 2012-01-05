@@ -19,6 +19,8 @@ To turn a frame into something that can handle bytes, we call @compile-frame@.  
 
 Notice that @encode@ returns a _sequence_ of [[ByteBuffers|http://download.oracle.com/javase/6/docs/api/java/nio/ByteBuffer.html]].  Gloss consumes and emits sequences of ByteBuffers, because it's designed to deal with streaming data.  Turning these sequences into a contiguous ByteBuffer can be accomplished by calling @(contiguous buffer-sequence)@, but this is only necessary when interfacing with external libraries.
 
+When a frame is defined using a map, Gloss encodes the vals in an arbitrary but consistent order. To work with existing binary protocols, use Gloss' ordered-map (or a vector) to achieve the correct ordering.
+
 To encode and decode sequences of frames, use @encode-all@ and @decode-all@.
 
 ```clj

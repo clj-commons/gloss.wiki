@@ -64,7 +64,7 @@ Defining the endianness of numerical primitives can be achieved by adding @-le@ 
 #'fr
 > ; Frame with a big endian unsigned integer.
 > (def fr (compile-frame {:a :byte, :b :uint32-be}))
-
+#'fr
 ```
 
 h3. strings

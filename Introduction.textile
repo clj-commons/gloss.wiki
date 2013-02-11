@@ -54,6 +54,19 @@ h3. numbers
 
 Gloss supports the following primitive types: @:byte@, @:int16@, @:int32@, @:int64@, @:float32@, @:float64@, @:ubyte@, @:uint16@, @:uint32@, and @:uint64@.
 
+h3. endianness
+
+Defining the endianness of numerical primitives can be achieved by adding @-le@ or @-be@ to the end of the respective primitive:
+
+```clj
+> ; Frame with a little endian float.
+> (def fr (compile-frame {:a :byte, :b :float32-le}))
+#'fr
+> ; Frame with a big endian unsigned integer.
+> (def fr (compile-frame {:a :byte, :b :uint32-be}))
+
+```
+
 h3. strings
 
 Defining a simple stream of text is simple:

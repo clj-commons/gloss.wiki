@@ -95,7 +95,7 @@ Delimiters are common tools for marking the end of strings.  Every string in C, 
 (string :utf-8 :delimiters ["abc" \z 32 [1 2 3]])
 ```
 
-This specifies a string which terminated by one of the available terminators: the byte sequence corresponding the the string "abc", the byte corresponding to the character 'z', the byte value '32', or the byte sequence [1 2 3].  The largest delimiter will always be consumed, so we can specify two delimiters where one is just a shorter version of the other:
+This specifies a string which is terminated by one of the available terminators: the byte sequence corresponding the the string "abc", the byte corresponding to the character 'z', the byte value '32', or the byte sequence [1 2 3].  The largest delimiter will always be consumed, so we can specify two delimiters where one is just a shorter version of the other:
 
 ```clj
 (string :utf-8 :delimiters ["\r" "\r\n"])
